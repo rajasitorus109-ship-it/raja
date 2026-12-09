@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan di Negeri Peluang - Game Edukasi Matematika SMP</title>
+    <!-- Google Fonts: Fredoka untuk judul ceria & Nunito untuk teks soal yang sangat terbaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS untuk tata letak responsif & utilitas modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Pengaturan Dasar & Tipografi */
+        :root {
+            --font-display: 'Fredoka', cursive, sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-body);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 55%, #86efac 100%);
+            color: #1e293b;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: var(--font-display);
+        }
+
+        /* Efek Tombol Kartun 3D (Tactile & Glossy) */
+        .btn-3d {
+            position: relative;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+            border-radius: 1.25rem;
+            font-family: var(--font-display);
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-3d:hover:not(:disabled) {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+        }
+
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        .btn-3d:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-amber {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            color: #451a03;
+            border: 3px solid #fef3c7;
+            box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(180, 83, 9, 0.35);
+        }
+        .btn-amber:active:not(:disabled) {
+            box-shadow: 0 2px 0 #b45309, 0 4px 10px rgba(180, 83, 9, 0.35);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+            color: #022c22;
+            border: 3px solid #d1fae5;
+            box-shadow: 0 6px 0 #047857, 0 10px 20px rgba(4, 120, 87, 0.3);
+        }
+        .btn-emerald:active:not(:disabled) {
+            box-shadow: 0 2px 0 #047857;
+        }
+
+        .btn-sky {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            border: 3px solid #e0f2fe;
+            box-shadow: 0 6px 0 #0369a1, 0 10px 20px rgba(3, 105, 161, 0.3);
+        }
+        .btn-sky:active:not(:disabled) {
+            box-shadow: 0 2px 0 #0369a1;
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+            color: #ffffff;
+            border: 3px solid #f3e8ff;
+            box-shadow: 0 6px 0 #6b21a8, 0 10px 20px rgba(107, 33, 168, 0.3);
+        }
+        .btn-purple:active:not(:disabled) {
+            box-shadow: 0 2px 0 #6b21a8;
+        }
+
+        .btn-rose {
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: 3px solid #ffe4e6;
+            box-shadow: 0 6px 0 #9f1239, 0 10px 20px rgba(159, 18, 57, 0.3);
+        }
+        .btn-rose:active:not(:disabled) {
+            box-shadow: 0 2px 0 #9f1239;
+        }
+
+        /* Kartu 3D Kartun */
+        .card-3d {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 1.75rem;
+            border: 4px solid #ffffff;
+            box-shadow: 0 12px 0 rgba(15, 23, 42, 0.14), 0 20px 35px rgba(15, 23, 42, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Latar Belakang Dinamis Per Level */
+        .bg-title {
+            background: radial-gradient(circle at 50% 25%, #7dd3fc 0%, #38bdf8 45%, #0284c7 100%);
+        }
+        .bg-map {
+            background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 35%, #4ade80 36%, #16a34a 100%);
+        }
+        .bg-level-1 {
+            /* Hutan Ruang Sampel */
+            background: linear-gradient(180deg, #6ee7b7 0%, #10b981 45%, #065f46 100%);
+        }
+        .bg-level-2 {
+            /* Gua Titik Sampel */
+            background: linear-gradient(180deg, #312e81 0%, #4c1d95 50%, #1e1b4b 100%);
+        }
+        .bg-level-3 {
+            /* Danau Peluang */
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+        }
+        .bg-level-4 {
+            /* Kastil Peluang Empirik */
+            background: linear-gradient(180deg, #fde68a 0%, #f59e0b 45%, #78350f 100%);
+        }
+        .bg-level-5 {
+            /* Pertempuran Raja Peluang */
+            background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 45%, #1f2937 100%);
+        }
+
+        /* Animasi Awan, Melayang, Lompat, Getar */
+        @keyframes driftCloud {
+            0% { transform: translateX(-15vw); }
+            100% { transform: translateX(115vw); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        @keyframes heroIdle {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-6px) scaleY(1.03); }
+        }
+
+        @keyframes heroJump {
+            0% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-34px) scale(1.12) rotate(-6deg); }
+            70% { transform: translateY(-12px) scale(1.05) rotate(6deg); }
+            100% { transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-12px) rotate(-1.5deg); }
+            40% { transform: translateX(12px) rotate(1.5deg); }
+            60% { transform: translateX(-8px); }
+            80% { transform: translateX(8px); }
+        }
+
+        @keyframes bossHit {
+            0%, 100% { filter: brightness(1); transform: translateX(0); }
+            25% { filter: brightness(2.5) sepia(1) hue-rotate(-50deg) saturate(5); transform: translateX(14px) rotate(6deg); }
+            50% { transform: translateX(-14px) rotate(-6deg); }
+            75% { filter: brightness(1.8); transform: translateX(8px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+            50% { box-shadow: 0 0 0 14px rgba(251, 191, 36, 0); }
+        }
+
+        @keyframes coinSpin {
+            0% { transform: rotateY(0deg) scale(1); }
+            50% { transform: rotateY(180deg) scale(1.2); }
+            100% { transform: rotateY(360deg) scale(1); }
+        }
+
+        .cloud-anim-1 { animation: driftCloud 36s linear infinite; }
+        .cloud-anim-2 { animation: driftCloud 48s linear infinite; animation-delay: -18s; }
+        .cloud-anim-3 { animation: driftCloud 60s linear infinite; animation-delay: -32s; }
+
+        .float-anim { animation: floatSlow 3.5s ease-in-out infinite; }
+        .hero-idle { animation: heroIdle 2s ease-in-out infinite; }
+        .hero-jump { animation: heroJump 0.65s ease-out; }
+        .shake-anim { animation: cardShake 0.45s ease-in-out; }
+        .boss-hit-anim { animation: bossHit 0.55s ease-in-out; }
+        .pulse-node { animation: pulseGlow 2s infinite; }
+        .spin-anim { animation: coinSpin 0.5s ease-in-out; }
+
+        /* Tombol Pilihan Jawaban */
+        .option-btn {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            box-shadow: 0 5px 0 #94a3b8;
+            border-radius: 1.15rem;
+            transition: all 0.15s ease;
+            text-align: left;
+            cursor: pointer;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            box-shadow: 0 5px 0 #2563eb;
+            transform: translateY(-2px);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #2563eb;
+        }
+        .option-btn.correct {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+            box-shadow: 0 5px 0 #15803d !important;
+            color: #14532d !important;
+        }
+        .option-btn.wrong {
+            background: #ffe4e6 !important;
+            border-color: #f43f5e !important;
+            box-shadow: 0 5px 0 #be123c !important;
+            color: #881337 !important;
+        }
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Konfeti Partikel */
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg) scale(0.6); opacity: 0; }
+        }
+
+        /* Transisi Karakter di Peta */
+        #map-hero-token {
+            transition: left 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="bg-title flex flex-col min-h-screen relative overflow-x-hidden">
+
+    <!-- Dekorasi Awan Kartun Bergerak di Latar Belakang -->
+    <div id="clouds-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-75">
+        <svg class="cloud-anim-1 absolute top-8 w-40 h-20 text-white/80" viewBox="0 0 200 100" fill="currentColor">
+            <path d="M45,80 L155,80 C175,80 185,65 180,50 C175,35 160,30 148,34 C142,15 120,8 102,16 C88,6 65,12 58,28 C40,26 22,40 22,58 C22,72 32,80 45,80 Z"/>
+        </svg>
+        <svg class="cloud-anim-2 absolute top-24 w-52 h-24 text-white/60" viewBox="0 0 200 100" fill="currentColor">
+            <path d="M45,80 L155,80 C175,80 185,65 180,50 C175,35 160,30 148,34 C142,15 120,8 102,16 C88,6 65,12 58,28 C40,26 22,40 22,58 C22,72 32,80 45,80 Z"/>
+        </svg>
+        <svg class="cloud-anim-3 absolute top-14 w-32 h-16 text-white/70" viewBox="0 0 200 100" fill="currentColor">
+            <path d="M45,80 L155,80 C175,80 185,65 180,50 C175,35 160,30 148,34 C142,15 120,8 102,16 C88,6 65,12 58,28 C40,26 22,40 22,58 C22,72 32,80 45,80 Z"/>
+        </svg>
+    </div>
+
+    <!-- Dekorasi Pemandangan Spesifik Level (SVG Latar Dinamis) -->
+    <div id="scene-decorations" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- HUD / TOP BAR (Tampil saat di Peta dan di dalam Level) -->
+    <header id="game-hud" class="hidden sticky top-0 z-40 px-3 py-2.5 sm:px-6">
+        <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-md border-4 border-amber-300 rounded-2xl shadow-lg px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Kiri: Tombol Peta & Nyawa -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btn-to-map" onclick="goToMap()" class="btn-3d btn-sky px-3 py-1.5 text-xs sm:text-sm font-bold" title="Kembali ke Peta Dunia">
+                    <span>🗺️</span> <span class="hidden sm:inline">Peta</span>
+                </button>
+                <div class="flex items-center bg-rose-50 border-2 border-rose-200 rounded-xl px-2.5 py-1 gap-1" title="Nyawa Petualang">
+                    <span id="hud-hearts" class="text-base sm:text-xl tracking-wider">❤️❤️❤️</span>
+                </div>
+            </div>
+
+            <!-- Tengah: Koleksi Kunci Kerajaan -->
+            <div class="flex items-center bg-amber-50 border-2 border-amber-300 rounded-xl px-2.5 py-1 gap-1.5" title="Koleksi Kunci Kerajaan">
+                <span class="text-xs sm:text-sm font-extrabold text-amber-800 hidden md:inline">Kunci:</span>
+                <div id="hud-keys" class="flex items-center gap-1 text-base sm:text-lg">
+                    <span class="opacity-30 grayscale">🗝️</span>
+                    <span class="opacity-30 grayscale">🗝️</span>
+                    <span class="opacity-30 grayscale">🗝️</span>
+                    <span class="opacity-30 grayscale">🗝️</span>
+                    <span class="opacity-30 grayscale">🗝️</span>
+                </div>
+            </div>
+
+            <!-- Kanan: Skor & Kontrol Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center bg-emerald-50 border-2 border-emerald-300 rounded-xl px-3 py-1 gap-1.5">
+                    <span class="text-base sm:text-lg">⭐</span>
+                    <span id="hud-score" class="font-display font-bold text-emerald-800 text-sm sm:text-lg">0</span>
+                </div>
+                <button id="btn-audio-toggle" onclick="toggleAudio()" class="btn-3d btn-amber px-2.5 py-1.5 text-sm sm:text-base" title="Musik & Suara">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center p-3 sm:p-6 w-full max-w-5xl mx-auto">
+
+        <!-- ==================== 1. HALAMAN AWAL (TITLE SCREEN) ==================== -->
+        <section id="screen-title" class="w-full flex flex-col items-center text-center my-auto py-4">
+            <!-- Ilustrasi Kartun 3D Negeri Peluang -->
+            <div class="relative mb-4 float-anim">
+                <div class="w-44 h-44 sm:w-56 sm:h-56 mx-auto bg-white/30 backdrop-blur-sm rounded-full border-4 border-white/70 shadow-2xl flex items-center justify-center relative">
+                    <!-- SVG Dadu, Koin Emas, Mahkota, & Karakter Petualang -->
+                    <svg class="w-40 h-40 sm:w-48 sm:h-48 drop-shadow-xl" viewBox="0 0 220 220">
+                        <!-- Cahaya Latar -->
+                        <circle cx="110" cy="110" r="88" fill="#fef08a" opacity="0.45"/>
+                        <!-- Dadu 3D Kartun di Kiri -->
+                        <g transform="translate(22, 65) rotate(-14)">
+                            <rect x="0" y="0" width="54" height="54" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+                            <circle cx="16" cy="16" r="5" fill="#ef4444"/>
+                            <circle cx="38" cy="16" r="5" fill="#ef4444"/>
+                            <circle cx="27" cy="27" r="5" fill="#ef4444"/>
+                            <circle cx="16" cy="38" r="5" fill="#ef4444"/>
+                            <circle cx="38" cy="38" r="5" fill="#ef4444"/>
+                        </g>
+                        <!-- Koin Emas 3D di Kanan -->
+                        <g transform="translate(145, 58) rotate(12)">
+                            <circle cx="26" cy="26" r="25" fill="#f59e0b" stroke="#fef3c7" stroke-width="4"/>
+                            <circle cx="26" cy="26" r="18" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+                            <text x="26" y="33" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="20" fill="#78350f">P</text>
+                        </g>
+                        <!-- Karakter Petualang Ceria di Tengah -->
+                        <g transform="translate(62, 42)">
+                            <!-- Jubah Merah -->
+                            <path d="M22,88 Q48,75 74,88 L82,135 L14,135 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+                            <!-- Baju Petualang -->
+                            <rect x="28" y="84" width="40" height="46" rx="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+                            <rect x="28" y="106" width="40" height="8" fill="#78350f"/>
+                            <rect x="43" y="104" width="10" height="12" rx="2" fill="#fbbf24"/>
+                            <!-- Kepala -->
+                            <circle cx="48" cy="56" r="28" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+                            <!-- Mata Berbinar -->
+                            <circle cx="39" cy="54" r="4" fill="#1e293b"/>
+                            <circle cx="57" cy="54" r="4" fill="#1e293b"/>
+                            <circle cx="40.5" cy="52.5" r="1.5" fill="#ffffff"/>
+                            <circle cx="58.5" cy="52.5" r="1.5" fill="#ffffff"/>
+                            <!-- Senyum -->
+                            <path d="M40,65 Q48,73 56,65" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Topi Petualang Hijau -->
+                            <path d="M16,42 Q48,14 80,42 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+                            <ellipse cx="48" cy="42" rx="38" ry="7" fill="#059669" stroke="#065f46" stroke-width="2.5"/>
+                            <!-- Bulu Emas di Topi -->
+                            <path d="M72,34 Q88,18 82,8 Q70,18 68,33 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                        </g>
+                    </svg>
+                </div>
+                <!-- Lencana Kelas VIII -->
+                <span class="inline-block -mt-4 px-4 py-1 bg-amber-400 text-amber-950 font-display font-bold text-xs sm:text-sm rounded-full border-2 border-white shadow-md">
+                    ✨ Matematika SMP Kelas VIII ✨
+                </span>
+            </div>
+
+            <!-- Judul Utama -->
+            <div class="card-3d px-6 py-6 sm:px-10 sm:py-8 max-w-2xl w-full mb-6">
+                <h1 class="text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 drop-shadow-sm mb-3 leading-tight">
+                    Petualangan di Negeri Peluang
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-lg font-semibold leading-relaxed mb-6">
+                    Jelajahi 5 wilayah magis, kumpulkan <strong>5 Kunci Kerajaan</strong>, kalahkan <strong>Raja Peluang</strong>, dan raih harta karun legendaris dengan menguasai ilmu Peluang!
+                </p>
+
+                <!-- Ringkasan Fitur Singkat -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-6 text-xs sm:text-sm font-bold">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-2.5 text-emerald-800">
+                        <div class="text-xl sm:text-2xl mb-1">🗺️</div>
+                        5 Dunia Seru
+                    </div>
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-2.5 text-sky-800">
+                        <div class="text-xl sm:text-2xl mb-1">🎲</div>
+                        Simulasi Langsung
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-2.5 text-amber-800">
+                        <div class="text-xl sm:text-2xl mb-1">🏆</div>
+                        Gelar Master
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="startGame()" class="btn-3d btn-amber w-full sm:w-auto px-8 py-4 text-lg sm:text-2xl font-bold">
+                        <span>🚀</span> Mulai Petualangan
+                    </button>
+                    <button onclick="toggleHowToPlay(true)" class="btn-3d btn-sky w-full sm:w-auto px-6 py-4 text-base sm:text-lg font-bold">
+                        <span>📜</span> Cara Bermain
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. PETA DUNIA FANTASI (LEVEL SELECT) ==================== -->
+        <section id="screen-map" class="hidden w-full flex-col items-center">
+            <div class="text-center mb-4">
+                <h2 class="text-2xl sm:text-4xl font-bold text-white drop-shadow-[0_3px_0_rgba(15,23,42,0.45)]">
+                    🗺️ Peta Dunia Negeri Peluang
+                </h2>
+                <p id="map-subtitle" class="text-white/95 font-bold text-sm sm:text-base drop-shadow">
+                    Pilih wilayah yang terbuka untuk melanjutkan petualanganmu!
+                </p>
+            </div>
+
+            <!-- Kanvas Peta Fantasi Interaktif -->
+            <div class="card-3d w-full p-4 sm:p-6 relative overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-100 to-amber-100">
+                <!-- Peta Visual SVG Jalur Berkelok & Lingkungan -->
+                <div class="relative w-full h-[430px] sm:h-[460px] rounded-2xl overflow-hidden border-4 border-emerald-300 bg-gradient-to-b from-sky-200 via-emerald-200 to-lime-200 shadow-inner">
+                    
+                    <!-- Dekorasi Gunung, Danau, Hutan & Kastil di Peta -->
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 460" preserveAspectRatio="none">
+                        <!-- Gunung Berapi Latar Level 5 -->
+                        <polygon points="620,160 700,35 780,160" fill="#7f1d1d"/>
+                        <polygon points="680,66 700,35 720,66 710,75 700,68 690,75" fill="#fb923c"/>
+                        <!-- Danau Biru di Tengah (Level 3) -->
+                        <ellipse cx="420" cy="275" rx="115" ry="52" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/>
+                        <ellipse cx="400" cy="270" rx="65" ry="22" fill="#7dd3fc" opacity="0.6"/>
+                        <!-- Bukit Hutan Hijau (Level 1) -->
+                        <ellipse cx="130" cy="375" rx="120" ry="60" fill="#22c55e"/>
+                        <!-- Bukit Gua Ungu (Level 2) -->
+                        <path d="M160,175 Q230,90 300,175 Z" fill="#4c1d95"/>
+                        <!-- Jalur Batu Petualangan Menghubungkan 5 Level -->
+                        <path id="adventure-path" d="M 120 360 Q 170 250, 235 165 T 420 270 T 575 180 T 695 110" 
+                              fill="none" stroke="#fef3c7" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M 120 360 Q 170 250, 235 165 T 420 270 T 575 180 T 695 110" 
+                              fill="none" stroke="#d97706" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Karakter Petualang Bergerak di Atas Peta -->
+                    <div id="map-hero-token" class="absolute z-30 w-14 h-14 -ml-7 -mt-14 pointer-events-none hero-idle" style="left: 15%; top: 78%;">
+                        <div class="w-14 h-14 rounded-full bg-amber-300 border-3 border-white shadow-lg flex items-center justify-center text-3xl">
+                            🧭
+                        </div>
+                        <div class="bg-slate-900/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center -mt-1 shadow">
+                            Kamu
+                        </div>
+                    </div>
+
+                    <!-- Node Level 1: Hutan Ruang Sampel -->
+                    <button id="node-1" onclick="selectLevel(1)" style="left: 15%; top: 78%;"
+                        class="map-node absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                        <div class="node-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 border-4 border-white shadow-xl flex flex-col items-center justify-center text-white transition-transform group-hover:scale-110">
+                            <span class="text-2xl sm:text-3xl">🌲</span>
+                            <span class="text-[10px] sm:text-xs font-extrabold">LVL 1</span>
+                        </div>
+                        <span class="mt-1.5 px-2.5 py-1 rounded-xl bg-white/95 border-2 border-emerald-500 text-emerald-950 font-extrabold text-[11px] sm:text-xs shadow whitespace-nowrap">
+                            Hutan Ruang Sampel
+                        </span>
+                    </button>
+
+                    <!-- Node Level 2: Gua Titik Sampel -->
+                    <button id="node-2" onclick="selectLevel(2)" style="left: 30%; top: 36%;"
+                        class="map-node absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                        <div class="node-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-indigo-400 to-purple-700 border-4 border-white shadow-xl flex flex-col items-center justify-center text-white transition-transform group-hover:scale-110">
+                            <span class="text-2xl sm:text-3xl">💎</span>
+                            <span class="text-[10px] sm:text-xs font-extrabold">LVL 2</span>
+                        </div>
+                        <span class="mt-1.5 px-2.5 py-1 rounded-xl bg-white/95 border-2 border-purple-500 text-purple-950 font-extrabold text-[11px] sm:text-xs shadow whitespace-nowrap">
+                            Gua Titik Sampel
+                        </span>
+                    </button>
+
+                    <!-- Node Level 3: Danau Peluang -->
+                    <button id="node-3" onclick="selectLevel(3)" style="left: 52%; top: 60%;"
+                        class="map-node absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                        <div class="node-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-sky-400 to-blue-600 border-4 border-white shadow-xl flex flex-col items-center justify-center text-white transition-transform group-hover:scale-110">
+                            <span class="text-2xl sm:text-3xl">🌊</span>
+                            <span class="text-[10px] sm:text-xs font-extrabold">LVL 3</span>
+                        </div>
+                        <span class="mt-1.5 px-2.5 py-1 rounded-xl bg-white/95 border-2 border-sky-500 text-sky-950 font-extrabold text-[11px] sm:text-xs shadow whitespace-nowrap">
+                            Danau Peluang
+                        </span>
+                    </button>
+
+                    <!-- Node Level 4: Kastil Peluang Empirik -->
+                    <button id="node-4" onclick="selectLevel(4)" style="left: 72%; top: 42%;"
+                        class="map-node absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                        <div class="node-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-amber-400 to-orange-600 border-4 border-white shadow-xl flex flex-col items-center justify-center text-white transition-transform group-hover:scale-110">
+                            <span class="text-2xl sm:text-3xl">🏰</span>
+                            <span class="text-[10px] sm:text-xs font-extrabold">LVL 4</span>
+                        </div>
+                        <span class="mt-1.5 px-2.5 py-1 rounded-xl bg-white/95 border-2 border-amber-500 text-amber-950 font-extrabold text-[11px] sm:text-xs shadow whitespace-nowrap">
+                            Kastil Empirik
+                        </span>
+                    </button>
+
+                    <!-- Node Level 5: Pertempuran Raja Peluang -->
+                    <button id="node-5" onclick="selectLevel(5)" style="left: 87%; top: 23%;"
+                        class="map-node absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
+                        <div class="node-badge w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-rose-500 to-red-800 border-4 border-amber-300 shadow-xl flex flex-col items-center justify-center text-white transition-transform group-hover:scale-110">
+                            <span class="text-2xl sm:text-3xl">👑</span>
+                            <span class="text-[10px] sm:text-xs font-extrabold">BOS</span>
+                        </div>
+                        <span class="mt-1.5 px-2.5 py-1 rounded-xl bg-rose-950 border-2 border-amber-400 text-amber-300 font-extrabold text-[11px] sm:text-xs shadow whitespace-nowrap">
+                            Raja Peluang
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Panel Info Level Terpilih di Bawah Peta -->
+                <div class="mt-4 bg-white rounded-2xl border-2 border-slate-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-left">
+                        <div id="preview-level-icon" class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl shrink-0">
+                            🌲
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="preview-level-badge" class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Level 1</span>
+                                <span id="preview-level-status" class="text-xs font-bold text-slate-500">Siap Dijelajahi</span>
+                            </div>
+                            <h3 id="preview-level-title" class="text-lg sm:text-xl font-bold text-slate-800">Hutan Ruang Sampel</h3>
+                            <p id="preview-level-desc" class="text-xs sm:text-sm text-slate-600 font-semibold">Menentukan ruang sampel dari pelemparan dadu dan koin untuk membuka gerbang hutan.</p>
+                        </div>
+                    </div>
+                    <button id="btn-enter-level" onclick="enterSelectedLevel()" class="btn-3d btn-emerald w-full sm:w-auto px-6 py-3.5 text-base sm:text-lg font-bold shrink-0">
+                        <span>⚔️</span> Masuk Wilayah
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. LAYAR PERMAINAN LEVEL (GAMEPLAY) ==================== -->
+        <section id="screen-play" class="hidden w-full flex-col items-center">
+            <!-- Header Wilayah & Progres Soal -->
+            <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 mb-3 px-1">
+                <div class="flex items-center gap-2">
+                    <span id="play-level-icon" class="text-2xl sm:text-3xl bg-white/90 p-2 rounded-2xl shadow">🌲</span>
+                    <div>
+                        <h2 id="play-level-name" class="text-lg sm:text-2xl font-bold text-white drop-shadow">Level 1: Hutan Ruang Sampel</h2>
+                        <p id="play-level-topic" class="text-xs sm:text-sm text-white/90 font-bold">Misi: Kumpulkan Kunci Kerajaan</p>
+                    </div>
+                </div>
+
+                <!-- Progres 5 Soal -->
+                <div class="bg-white/95 px-4 py-2 rounded-2xl border-2 border-white shadow flex items-center gap-3">
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-700">Soal <span id="play-q-num">1</span>/5</span>
+                    <div id="play-q-dots" class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-amber-400 ring-2 ring-amber-600"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panggung Karakter & Bos (Visual Interaktif di Atas Kartu Soal) -->
+            <div class="w-full bg-white/20 backdrop-blur-sm border-2 border-white/40 rounded-2xl p-3 mb-3 flex items-center justify-between relative overflow-hidden">
+                <!-- Karakter Petualang -->
+                <div class="flex items-center gap-3">
+                    <div id="play-hero-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-b from-amber-200 to-amber-400 border-3 border-white shadow-md flex items-center justify-center text-3xl sm:text-4xl hero-idle">
+                        🧙‍♂️
+                    </div>
+                    <div class="text-white">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Petualang</div>
+                        <div id="hero-speech" class="text-xs sm:text-sm font-bold bg-slate-900/55 px-3 py-1 rounded-xl">
+                            "Ayo kita pecahkan teka-teki peluang ini!"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tampilan Khusus Bos Raja Peluang di Level 5 -->
+                <div id="boss-stage-box" class="hidden flex items-center gap-3">
+                    <div class="text-right text-white">
+                        <div class="text-xs font-extrabold text-amber-300">👑 RAJA PELUANG</div>
+                        <div class="w-28 sm:w-40 h-3.5 bg-slate-900/80 rounded-full p-0.5 border border-amber-400 mt-1">
+                            <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 rounded-full transition-all duration-500" style="width: 100%;"></div>
+                        </div>
+                        <div id="boss-hp-text" class="text-[11px] font-bold text-rose-100 mt-0.5">HP: 500 / 500</div>
+                    </div>
+                    <div id="boss-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-b from-rose-600 to-red-950 border-3 border-amber-400 shadow-lg flex items-center justify-center text-3xl sm:text-4xl float-anim">
+                        👹
+                    </div>
+                </div>
+
+                <!-- Penjaga Gerbang / Target Level 1-4 -->
+                <div id="guardian-stage-box" class="flex items-center gap-2 bg-white/85 px-3 py-1.5 rounded-xl border-2 border-white shadow">
+                    <span id="guardian-icon" class="text-2xl">🗝️</span>
+                    <div class="text-left">
+                        <div class="text-[10px] font-extrabold text-slate-400 uppercase">Target</div>
+                        <div id="guardian-label" class="text-xs font-extrabold text-slate-800">Kunci Hutan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MINI SIMULASI INTERAKTIF KHUSUS LEVEL 4 (Kastil Peluang Empirik) -->
+            <div id="empiric-simulator" class="hidden w-full card-3d p-4 mb-3 border-amber-300 bg-amber-50/95">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">🧪</span>
+                        <h3 class="font-display font-bold text-amber-900 text-sm sm:text-base">Laboratorium Simulasi Peluang Empirik</h3>
+                    </div>
+                    <button onclick="resetSimulation()" class="text-xs font-extrabold text-amber-700 hover:text-amber-950 underline">
+                        Reset Data
+                    </button>
+                </div>
+                <p class="text-xs text-amber-800 font-semibold mb-3">
+                    Coba lakukan percobaan acak untuk membandingkan frekuensi relatif (peluang empirik) dengan peluang teoretiknya!
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Simulasi Koin -->
+                    <div class="bg-white rounded-xl p-3 border-2 border-amber-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-500">PERCOBAAN KOIN (Teoretik = 0,5)</div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+                                Angka: <span id="sim-coin-a" class="text-emerald-600 font-black">0</span> | 
+                                Gambar: <span id="sim-coin-g" class="text-sky-600 font-black">0</span>
+                                <span class="text-xs text-slate-500">(Total: <span id="sim-coin-tot">0</span>)</span>
+                            </div>
+                            <div class="text-[11px] font-extrabold text-amber-700 mt-0.5">
+                                Peluang Empirik Angka: <span id="sim-coin-emp">-</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1.5 shrink-0">
+                            <button onclick="simulateCoin(1)" class="btn-3d btn-amber px-3 py-1.5 text-xs font-bold">🪙 Lempar 1x</button>
+                            <button onclick="simulateCoin(10)" class="btn-3d btn-sky px-3 py-1 text-[11px] font-bold">⚡ 10x Cepat</button>
+                        </div>
+                    </div>
+
+                    <!-- Simulasi Dadu -->
+                    <div class="bg-white rounded-xl p-3 border-2 border-amber-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-500">PERCOBAAN DADU (Muncul Angka 6)</div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-800 mt-1">
+                                Hasil Terakhir: <span id="sim-dice-last" class="inline-block px-2 py-0.5 bg-slate-100 rounded font-black text-rose-600">-</span> | 
+                                Muncul 6: <span id="sim-dice-six" class="text-rose-600 font-black">0</span>/<span id="sim-dice-tot">0</span>
+                            </div>
+                            <div class="text-[11px] font-extrabold text-amber-700 mt-0.5">
+                                Empirik Mata 6: <span id="sim-dice-emp">-</span> (Teoretik ≈ 0,17)
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1.5 shrink-0">
+                            <button onclick="simulateDice(1)" class="btn-3d btn-emerald px-3 py-1.5 text-xs font-bold">🎲 Kocok 1x</button>
+                            <button onclick="simulateDice(12)" class="btn-3d btn-purple px-3 py-1 text-[11px] font-bold">⚡ 12x Cepat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KARTU SOAL INTERAKTIF -->
+            <div id="question-card" class="card-3d w-full p-5 sm:p-7">
+                <!-- Kategori & Tombol Hint -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span id="q-category-tag" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs">
+                        Konsep Ruang Sampel
+                    </span>
+                    <button id="btn-hint" onclick="showHint()" class="btn-3d btn-amber px-3.5 py-1.5 text-xs sm:text-sm font-bold">
+                        <span>💡</span> Petunjuk (Hint)
+                    </button>
+                </div>
+
+                <!-- Kotak Petunjuk (Tersembunyi sampai tombol diklik) -->
+                <div id="hint-box" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs sm:text-sm font-bold flex items-start gap-2.5">
+                    <span class="text-xl shrink-0">🦉</span>
+                    <div>
+                        <div class="font-extrabold text-amber-800 mb-0.5">Petunjuk Burung Hantu Bijak:</div>
+                        <p id="hint-text" class="m-0 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <h3 id="question-text" class="text-base sm:text-xl font-extrabold text-slate-800 leading-relaxed mb-5">
+                    Memuat soal petualangan...
+                </h3>
+
+                <!-- Pilihan Jawaban A, B, C, D -->
+                <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <!-- Diisi dinamis oleh JS -->
+                </div>
+
+                <!-- Umpan Balik Jawaban & Pembahasan -->
+                <div id="feedback-box" class="hidden mt-5 p-4 rounded-2xl border-2 transition-all">
+                    <div class="flex items-start gap-3">
+                        <span id="feedback-icon" class="text-2xl sm:text-3xl shrink-0">🎉</span>
+                        <div class="flex-1">
+                            <h4 id="feedback-title" class="font-display font-bold text-base sm:text-lg mb-1">Hebat! Jawabanmu Benar!</h4>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm font-bold leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <button id="btn-next-question" onclick="nextQuestion()" class="btn-3d btn-emerald px-6 py-3 text-sm sm:text-base font-bold">
+                            <span>➡️</span> Lanjutkan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. LAYAR KEMENANGAN LEVEL (DAPAT KUNCI) ==================== -->
+        <section id="screen-level-clear" class="hidden w-full max-w-xl text-center">
+            <div class="card-3d p-6 sm:p-8">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-amber-100 border-4 border-amber-400 flex items-center justify-center text-5xl shadow-lg float-anim">
+                    🗝️
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase mb-2">
+                    Wilayah Berhasil Diselamatkan!
+                </span>
+                <h2 id="clear-title" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">
+                    Kunci Hutan Diperoleh!
+                </h2>
+                <p id="clear-message" class="text-sm sm:text-base text-slate-600 font-semibold mb-6">
+                    Kamu telah menaklukkan semua tantangan di wilayah ini dan membuka gerbang menuju petualangan berikutnya!
+                </p>
+
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mb-6 grid grid-cols-2 gap-4">
+                    <div>
+                        <div class="text-xs font-bold text-slate-400">Total Skor</div>
+                        <div id="clear-score" class="text-2xl font-display font-bold text-emerald-600">500</div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-400">Kunci Terkumpul</div>
+                        <div id="clear-keys" class="text-2xl font-display font-bold text-amber-500">1 / 5</div>
+                    </div>
+                </div>
+
+                <button onclick="goToMap()" class="btn-3d btn-amber w-full py-4 text-lg font-bold">
+                    <span>🗺️</span> Lanjutkan ke Peta Dunia
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 5. LAYAR GAME OVER (NYAWA HABIS) ==================== -->
+        <section id="screen-gameover" class="hidden w-full max-w-xl text-center">
+            <div class="card-3d p-6 sm:p-8 border-rose-300">
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-rose-100 border-4 border-rose-400 flex items-center justify-center text-5xl shadow-lg">
+                    💔
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-bold text-rose-600 mb-2">
+                    Petualangan Terhenti!
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 font-semibold mb-6">
+                    Nyawamu telah habis, namun jangan menyerah! Setiap kesalahan adalah peluang untuk belajar lebih teliti.
+                </p>
+
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 mb-6">
+                    <div class="text-xs font-bold text-rose-500 uppercase">Skor yang Berhasil Diraih</div>
+                    <div id="gameover-score" class="text-3xl font-display font-bold text-rose-700 mt-1">0</div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="retryCurrentLevel()" class="btn-3d btn-amber flex-1 py-3.5 text-base font-bold">
+                        <span>🔄</span> Ulangi Level Ini
+                    </button>
+                    <button onclick="restartWholeGame()" class="btn-3d btn-rose flex-1 py-3.5 text-base font-bold">
+                        <span>🏠</span> Ulangi dari Awal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. LAYAR TAMAT / MASTER PELUANG ==================== -->
+        <section id="screen-victory" class="hidden w-full max-w-2xl text-center">
+            <div class="card-3d p-6 sm:p-9 border-amber-400 bg-gradient-to-b from-white via-amber-50 to-yellow-100">
+                <!-- Peti Harta Karun Terbuka & Mahkota -->
+                <div class="relative w-32 h-32 mx-auto mb-4 float-anim">
+                    <div class="w-32 h-32 rounded-full bg-amber-300/50 border-4 border-amber-400 flex items-center justify-center text-6xl shadow-xl">
+                        🏆
+                    </div>
+                    <span class="absolute -top-2 -right-2 text-3xl">👑</span>
+                    <span class="absolute -bottom-1 -left-2 text-3xl">💎</span>
+                </div>
+
+                <span class="inline-block px-4 py-1 rounded-full bg-amber-400 text-amber-950 font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow mb-2">
+                    🎉 Selamat! Seluruh Kerajaan Selamat! 🎉
+                </span>
+
+                <h2 class="text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 mb-3">
+                    Gelar: Master Peluang
+                </h2>
+
+                <p class="text-slate-700 text-sm sm:text-base font-semibold max-w-lg mx-auto mb-6 leading-relaxed">
+                    Luar biasa! Kamu telah mengalahkan Raja Peluang, membuka peti harta karun legendaris, dan membuktikan penguasaanmu terhadap materi Peluang Matematika SMP Kelas VIII!
+                </p>
+
+                <!-- Statistik Akhir -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 bg-white rounded-2xl border-2 border-amber-300 p-4 mb-6 shadow-inner">
+                    <div>
+                        <div class="text-[11px] sm:text-xs font-extrabold text-slate-400 uppercase">Skor Akhir</div>
+                        <div id="victory-score" class="text-xl sm:text-3xl font-display font-bold text-emerald-600">2500</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] sm:text-xs font-extrabold text-slate-400 uppercase">Kunci</div>
+                        <div class="text-xl sm:text-3xl font-display font-bold text-amber-500">5 / 5 🗝️</div>
+                    </div>
+                    <div>
+                        <div class="text-[11px] sm:text-xs font-extrabold text-slate-400 uppercase">Predikat</div>
+                        <div id="victory-rank" class="text-sm sm:text-lg font-display font-bold text-purple-600 mt-1">Legenda</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                    <button onclick="restartWholeGame()" class="btn-3d btn-amber px-8 py-4 text-base sm:text-lg font-bold">
+                        <span>🔄</span> Mainkan Petualangan Lagi
+                    </button>
+                    <button onclick="goToMap()" class="btn-3d btn-sky px-6 py-4 text-base sm:text-lg font-bold">
+                        <span>🗺️</span> Lihat Peta Kerajaan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL CARA BERMAIN -->
+    <div id="modal-howto" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d max-w-lg w-full p-6 relative">
+            <h3 class="text-2xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <span>📜</span> Panduan Petualang
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700 font-semibold mb-6">
+                <li class="flex items-start gap-2.5">
+                    <span class="text-lg">🗺️</span>
+                    <span>Selesaikan <strong>5 Level</strong> secara berurutan untuk mengumpulkan <strong>5 Kunci Kerajaan</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="text-lg">❓</span>
+                    <span>Setiap level terdiri dari <strong>5 soal pilihan ganda</strong>. Jawaban benar memberi <strong>+100 poin</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="text-lg">❤️</span>
+                    <span>Kamu dibekali <strong>3 nyawa</strong>. Jawaban yang salah akan mengurangi 1 nyawa.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="text-lg">💡</span>
+                    <span>Gunakan tombol <strong>Petunjuk</strong> jika membutuhkan bantuan konsep rumus peluang.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="text-lg">🧪</span>
+                    <span>Di <strong>Level 4</strong>, gunakan alat simulasi koin & dadu untuk membandingkan peluang empirik dan teoretik!</span>
+                </li>
+            </ul>
+            <button onclick="toggleHowToPlay(false)" class="btn-3d btn-emerald w-full py-3 text-base font-bold">
+                Mengerti, Ayo Mulai!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. SISTEM AUDIO SINTETIS (WEB AUDIO API) - TANPA FILE EKSTERNAL
+           Menghasilkan musik latar ceria & efek suara klik, benar, salah, menang
+           ========================================================================= */
+        const SoundEngine = {
+            ctx: null,
+            muted: false,
+            bgmInterval: null,
+            noteStep: 0,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playTone(freq, type = 'sine', duration = 0.2, vol = 0.12, delay = 0) {
+                if (this.muted) return;
+                try {
+                    this.init();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+                    gain.gain.setValueAtTime(0.001, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(vol, this.ctx.currentTime + delay + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + delay + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration + 0.02);
+                } catch (e) {
+                    // Abaikan jika browser memblokir audio sebelum interaksi pertama
+                }
+            },
+
+            click() {
+                this.playTone(520, 'triangle', 0.09, 0.12);
+            },
+
+            correct() {
+                // Arpeggio ceria C5 - E5 - G5 - C6
+                this.playTone(523.25, 'triangle', 0.16, 0.16, 0);
+                this.playTone(659.25, 'triangle', 0.16, 0.16, 0.08);
+                this.playTone(783.99, 'triangle', 0.16, 0.16, 0.16);
+                this.playTone(1046.50, 'sine', 0.35, 0.18, 0.24);
+            },
+
+            wrong() {
+                // Nada turun lembut
+                this.playTone(310, 'sawtooth', 0.18, 0.1, 0);
+                this.playTone(230, 'sawtooth', 0.28, 0.1, 0.14);
+            },
+
+            levelClear() {
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((n, idx) => {
+                    this.playTone(n, 'triangle', 0.22, 0.15, idx * 0.11);
+                });
+            },
+
+            startBGM() {
+                if (this.bgmInterval) return;
+                // Melodi petualangan pentatonik ceria dan ringan
+                const melody = [
+                    392.00, 440.00, 523.25, 659.25,
+                    587.33, 523.25, 440.00, 392.00,
+                    329.63, 392.00, 440.00, 523.25,
+                    440.00, 392.00, 329.63, 261.63
+                ];
+                this.bgmInterval = setInterval(() => {
+                    if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+                    const freq = melody[this.noteStep % melody.length];
+                    this.playTone(freq, 'sine', 0.32, 0.035, 0);
+                    this.noteStep++;
+                }, 480);
+            }
+        };
+
+        function toggleAudio() {
+            SoundEngine.init();
+            SoundEngine.muted = !SoundEngine.muted;
+            const btn = document.getElementById('btn-audio-toggle');
+            btn.textContent = SoundEngine.muted ? '🔇' : '🔊';
+            if (!SoundEngine.muted) {
+                SoundEngine.click();
+                SoundEngine.startBGM();
+            }
+        }
+
+        /* =========================================================================
+           2. BANK DATA LEVEL & 25 SOAL PELUANG SMP KELAS VIII
+           Termasuk contoh soal dari user & pembahasan edukatif lengkap
+           ========================================================================= */
+        const LEVELS_DATA = [
+            {
+                id: 1,
+                name: "Hutan Ruang Sampel",
+                shortName: "Hutan Ruang Sampel",
+                icon: "🌲",
+                guardianIcon: "🗝️",
+                guardianLabel: "Kunci Hutan",
+                bgClass: "bg-level-1",
+                badgeColor: "bg-emerald-100 text-emerald-800",
+                description: "Menentukan ruang sampel (S) dan banyak anggota ruang sampel n(S) dari percobaan pelemparan koin dan dadu.",
+                mapPos: { left: "15%", top: "78%" },
+                questions: [
+                    {
+                        category: "Ruang Sampel Koin",
+                        text: "Sebuah koin logam dilempar sekali. Ruang sampel (S) dari percobaan tersebut adalah ...",
+                        options: [
+                            "{1, 2}",
+                            "{angka, gambar}",
+                            "{genap, ganjil}",
+                            "{merah, biru}"
+                        ],
+                        correctIndex: 1,
+                        hint: "Perhatikan kedua sisi yang terdapat pada uang koin Indonesia!",
+                        explanation: "Sebuah koin memiliki dua sisi, yaitu sisi Angka (A) dan sisi Gambar (G). Jadi ruang sampelnya adalah S = {angka, gambar}."
+                    },
+                    {
+                        category: "Ruang Sampel Dadu",
+                        text: "Sebuah dadu bersisi enam dilempar satu kali. Himpunan ruang sampelnya adalah ...",
+                        options: [
+                            "{1, 2, 3, 4, 5, 6}",
+                            "{0, 1, 2, 3, 4, 5}",
+                            "{2, 4, 6}",
+                            "{1, 3, 5}"
+                        ],
+                        correctIndex: 0,
+                        hint: "Ruang sampel memuat seluruh kemungkinan mata dadu yang dapat muncul.",
+                        explanation: "Dadu bersisi enam memiliki mata dadu 1 sampai 6, sehingga ruang sampelnya S = {1, 2, 3, 4, 5, 6} dengan n(S) = 6."
+                    },
+                    {
+                        category: "Dua Koin Bersamaan",
+                        text: "Dua buah koin dilempar secara bersamaan sebanyak satu kali. Banyak anggota ruang sampel n(S) adalah ...",
+                        options: [
+                            "2",
+                            "3",
+                            "4",
+                            "6"
+                        ],
+                        correctIndex: 2,
+                        hint: "Gunakan tabel atau diagram pohon: setiap koin punya 2 kemungkinan, maka 2 × 2 = ...",
+                        explanation: "Ruang sampel dua koin adalah S = {(A,A), (A,G), (G,A), (G,G)}. Banyak anggotanya n(S) = 2 × 2 = 4."
+                    },
+                    {
+                        category: "Koin dan Dadu",
+                        text: "Sebuah koin dan sebuah dadu bersisi enam dilempar bersama-sama. Banyak anggota ruang sampelnya adalah ...",
+                        options: [
+                            "8",
+                            "12",
+                            "18",
+                            "36"
+                        ],
+                        correctIndex: 1,
+                        hint: "Kalikan banyak anggota ruang sampel koin (2) dengan ruang sampel dadu (6).",
+                        explanation: "n(S) = n(koin) × n(dadu) = 2 × 6 = 12 titik sampel."
+                    },
+                    {
+                        category: "Dua Dadu Bersamaan",
+                        text: "Dua buah dadu bersisi enam dilempar bersamaan sekali. Berapakah banyak seluruh titik sampel pada ruang sampelnya?",
+                        options: [
+                            "12",
+                            "18",
+                            "24",
+                            "36"
+                        ],
+                        correctIndex: 3,
+                        hint: "Setiap dadu memiliki 6 sisi. Gunakan aturan perkalian 6 × 6.",
+                        explanation: "Banyak anggota ruang sampel pelemparan dua dadu adalah n(S) = 6 × 6 = 36 pasang mata dadu."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                name: "Gua Titik Sampel",
+                shortName: "Gua Titik Sampel",
+                icon: "💎",
+                guardianIcon: "🔮",
+                guardianLabel: "Kunci Kristal",
+                bgClass: "bg-level-2",
+                badgeColor: "bg-purple-100 text-purple-800",
+                description: "Mengidentifikasi titik sampel atau anggota suatu kejadian A dari berbagai percobaan acak.",
+                mapPos: { left: "30%", top: "36%" },
+                questions: [
+                    {
+                        category: "Titik Sampel Dadu",
+                        text: "Pada pelemparan sebuah dadu bersisi enam, titik sampel untuk kejadian munculnya mata dadu bilangan prima adalah ...",
+                        options: [
+                            "{1, 2, 3, 5}",
+                            "{2, 3, 5}",
+                            "{1, 3, 5}",
+                            "{2, 4, 6}"
+                        ],
+                        correctIndex: 1,
+                        hint: "Ingat! Bilangan prima adalah bilangan yang tepat memiliki 2 faktor (angka 1 bukan prima).",
+                        explanation: "Bilangan prima pada mata dadu 1 sampai 6 adalah 2, 3, dan 5. Jadi himpunan kejadiannya {2, 3, 5}."
+                    },
+                    {
+                        category: "Titik Sampel Dua Koin",
+                        text: "Dua koin dilempar bersamaan. Titik sampel yang menunjukkan munculnya 'paling sedikit satu gambar' adalah ...",
+                        options: [
+                            "{(G, G)}",
+                            "{(A, G), (G, A)}",
+                            "{(A, G), (G, A), (G, G)}",
+                            "{(A, A), (G, G)}"
+                        ],
+                        correctIndex: 2,
+                        hint: "'Paling sedikit satu gambar' berarti boleh 1 gambar atau 2 gambar sekaligus.",
+                        explanation: "Hasil yang memuat minimal satu G adalah (A, G), (G, A), dan (G, G) — ada 3 titik sampel."
+                    },
+                    {
+                        category: "Titik Sampel Dua Dadu",
+                        text: "Dua dadu dilempar bersamaan. Banyak titik sampel untuk kejadian munculnya mata dadu berjumlah 7 adalah ...",
+                        options: [
+                            "4",
+                            "5",
+                            "6",
+                            "7"
+                        ],
+                        correctIndex: 2,
+                        hint: "Daftarkan pasangan (dadu 1, dadu 2) yang jumlahnya 7, mulai dari (1, 6), (2, 5), ...",
+                        explanation: "Pasangan berjumlah 7: (1,6), (2,5), (3,4), (4,3), (5,2), dan (6,1). Totalnya ada 6 titik sampel."
+                    },
+                    {
+                        category: "Pengambilan Kartu",
+                        text: "Dari seperangkat kartu bernomor 1 sampai 10 diambil satu kartu secara acak. Banyak titik sampel terambil kartu kelipatan 3 adalah ...",
+                        options: [
+                            "2",
+                            "3",
+                            "4",
+                            "5"
+                        ],
+                        correctIndex: 1,
+                        hint: "Sebutkan bilangan kelipatan 3 yang kurang dari atau sama dengan 10.",
+                        explanation: "Kartu kelipatan 3 dari 1–10 adalah {3, 6, 9}, sehingga terdapat 3 titik sampel."
+                    },
+                    {
+                        category: "Koin & Dadu",
+                        text: "Sebuah koin dan sebuah dadu dilempar bersamaan. Titik sampel munculnya sisi Angka (A) dan mata dadu faktor dari 4 adalah ...",
+                        options: [
+                            "{(A, 1), (A, 2), (A, 4)}",
+                            "{(A, 2), (A, 4)}",
+                            "{(A, 1), (A, 2), (A, 3), (A, 4)}",
+                            "{(G, 1), (G, 2), (G, 4)}"
+                        ],
+                        correctIndex: 0,
+                        hint: "Faktor dari 4 adalah bilangan yang habis membagi 4 (yaitu 1, 2, dan 4).",
+                        explanation: "Faktor dari 4 adalah 1, 2, 4. Dipasangkan dengan Angka (A) menjadi {(A, 1), (A, 2), (A, 4)}."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                name: "Danau Peluang",
+                shortName: "Danau Peluang",
+                icon: "🌊",
+                guardianIcon: "🔱",
+                guardianLabel: "Kunci Samudra",
+                bgClass: "bg-level-3",
+                badgeColor: "bg-sky-100 text-sky-800",
+                description: "Menghitung peluang teoretik suatu kejadian menggunakan rumus P(A) = n(A) / n(S).",
+                mapPos: { left: "52%", top: "60%" },
+                questions: [
+                    {
+                        category: "Peluang Dadu",
+                        text: "Sebuah dadu bersisi enam dilempar sekali. Berapakah peluang muncul angka genap?",
+                        options: [
+                            "1/6",
+                            "2/6",
+                            "3/6",
+                            "5/6"
+                        ],
+                        correctIndex: 2,
+                        hint: "Angka genap pada dadu ada 3 buah yaitu {2, 4, 6}, sedangkan n(S) = 6.",
+                        explanation: "n(genap) = 3 yaitu {2, 4, 6} dan n(S) = 6. Maka P(genap) = 3/6 (atau disederhanakan menjadi 1/2)."
+                    },
+                    {
+                        category: "Peluang Pengambilan Bola",
+                        text: "Dalam sebuah kotak terdapat 4 bola merah dan 6 bola biru. Jika satu bola diambil secara acak, peluang terambil bola merah adalah ...",
+                        options: [
+                            "2/5",
+                            "3/5",
+                            "4/6",
+                            "1/2"
+                        ],
+                        correctIndex: 0,
+                        hint: "Hitung total seluruh bola di dalam kotak terlebih dahulu: 4 + 6 = 10, lalu sederhanakan pecahannya!",
+                        explanation: "n(merah) = 4 dan n(S) = 4 + 6 = 10. Peluang P(merah) = 4/10, disederhanakan menjadi 2/5."
+                    },
+                    {
+                        category: "Peluang Huruf",
+                        text: "Huruf-huruf pembentuk kata 'MATEMATIKA' ditulis pada kartu terpisah lalu diambil satu secara acak. Peluang terambil kartu berhuruf 'A' adalah ...",
+                        options: [
+                            "1/10",
+                            "2/10",
+                            "3/10",
+                            "4/10"
+                        ],
+                        correctIndex: 2,
+                        hint: "Hitung jumlah seluruh huruf pada kata M-A-T-E-M-A-T-I-K-A, lalu hitung berapa banyak huruf A-nya.",
+                        explanation: "Kata MATEMATIKA terdiri dari 10 huruf, dan terdapat 3 huruf A. Jadi P(A) = 3/10."
+                    },
+                    {
+                        category: "Peluang Dua Koin",
+                        text: "Dua koin dilempar bersama-sama satu kali. Peluang munculnya kedua sisi yang sama (keduanya Angka atau keduanya Gambar) adalah ...",
+                        options: [
+                            "1/4",
+                            "1/2",
+                            "3/4",
+                            "2/3"
+                        ],
+                        correctIndex: 1,
+                        hint: "Ruang sampel = {(A,A), (A,G), (G,A), (G,G)}. Mana saja yang kembar?",
+                        explanation: "Kejadian sisi sama = {(A,A), (G,G)} ada 2, dari n(S) = 4. Jadi P = 2/4 = 1/2."
+                    },
+                    {
+                        category: "Peluang Komplemen",
+                        text: "Prakiraan cuaca di Negeri Peluang menyebutkan peluang turun hujan hari ini adalah 0,35. Peluang hari ini TIDAK turun hujan adalah ...",
+                        options: [
+                            "0,35",
+                            "0,55",
+                            "0,65",
+                            "0,75"
+                        ],
+                        correctIndex: 2,
+                        hint: "Jumlah peluang suatu kejadian dan komplemennya selalu 1: P(tidak hujan) = 1 - P(hujan).",
+                        explanation: "P(tidak hujan) = 1 - 0,35 = 0,65."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                name: "Kastil Peluang Empirik",
+                shortName: "Kastil Empirik",
+                icon: "🏰",
+                guardianIcon: "⚖️",
+                guardianLabel: "Kunci Keseimbangan",
+                bgClass: "bg-level-4",
+                badgeColor: "bg-amber-100 text-amber-800",
+                description: "Memahami peluang empirik (frekuensi relatif) dari percobaan nyata dan membandingkannya dengan peluang teoretik.",
+                mapPos: { left: "72%", top: "42%" },
+                questions: [
+                    {
+                        category: "Konsep Peluang Empirik",
+                        text: "Peluang empirik (frekuensi relatif) suatu kejadian A dalam suatu percobaan dihitung dengan rumus ...",
+                        options: [
+                            "Banyak percobaan ÷ Banyak kejadian A",
+                            "Banyak kejadian A muncul ÷ Banyak seluruh percobaan",
+                            "Banyak anggota A ÷ Banyak ruang sampel teoretik",
+                            "1 − Banyak kejadian A muncul"
+                        ],
+                        correctIndex: 1,
+                        hint: "Coba lakukan simulasi di atas! Kamu membagi berapa kali hasil muncul dengan total lemparan.",
+                        explanation: "Peluang empirik f(A) = n(A) / N, yaitu perbandingan banyak kemunculan kejadian A terhadap total percobaan N."
+                    },
+                    {
+                        category: "Percobaan Koin",
+                        text: "Rani melempar sebuah koin sebanyak 50 kali dan sisi Gambar muncul sebanyak 28 kali. Peluang empirik muncul sisi Gambar adalah ...",
+                        options: [
+                            "14/25",
+                            "11/25",
+                            "1/2",
+                            "28/22"
+                        ],
+                        correctIndex: 0,
+                        hint: "Bagi 28 dengan 50, lalu sederhanakan pembilang dan penyebutnya dengan dibagi 2.",
+                        explanation: "Peluang empirik = 28/50. Jika pembilang dan penyebut dibagi 2, hasilnya adalah 14/25 (atau 0,56)."
+                    },
+                    {
+                        category: "Percobaan Dadu",
+                        text: "Sebuah dadu dilempar 60 kali. Mata dadu 1 muncul 8 kali, mata dadu 2 muncul 12 kali, mata dadu 3 muncul 10 kali, mata dadu 4 muncul 9 kali, mata dadu 5 muncul 11 kali, dan mata dadu 6 muncul 10 kali. Peluang empirik muncul mata dadu 2 adalah ...",
+                        options: [
+                            "1/6",
+                            "1/5",
+                            "1/4",
+                            "1/3"
+                        ],
+                        correctIndex: 1,
+                        hint: "Perhatikan frekuensi mata dadu 2 (yaitu 12) dibagi total percobaan (60).",
+                        explanation: "Peluang empirik mata dadu 2 = 12/60 = 1/5 (atau 0,20)."
+                    },
+                    {
+                        category: "Empirik vs Teoretik",
+                        text: "Jika sebuah koin dilempar berulang-ulang hingga ribuan kali, nilai peluang empirik munculnya sisi Angka akan ...",
+                        options: [
+                            "Selalu tepat sama dengan 1",
+                            "Mendekati peluang teoretiknya yaitu 0,5",
+                            "Menjadi semakin kecil mendekati 0",
+                            "Tidak ada hubungannya dengan peluang teoretik"
+                        ],
+                        correctIndex: 1,
+                        hint: "Coba tekan tombol '10x Cepat' berkali-kali pada simulasi koin di atas dan amati angkanya!",
+                        explanation: "Sesuai Hukum Bilangan Besar, semakin banyak percobaan dilakukan, peluang empirik akan semakin mendekati peluang teoretiknya (0,5)."
+                    },
+                    {
+                        category: "Frekuensi Harapan",
+                        text: "Sebuah dadu bersisi enam dilempar sebanyak 120 kali. Frekuensi harapan munculnya mata dadu kurang dari 3 adalah ...",
+                        options: [
+                            "20 kali",
+                            "30 kali",
+                            "40 kali",
+                            "60 kali"
+                        ],
+                        correctIndex: 2,
+                        hint: "Mata dadu kurang dari 3 ada 2 yaitu {1, 2}, jadi P = 2/6. Kalikan P dengan 120!",
+                        explanation: "P(kurang dari 3) = 2/6 = 1/3. Frekuensi harapan = P(A) × N = (1/3) × 120 = 40 kali."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                name: "Pertempuran Raja Peluang",
+                shortName: "Raja Peluang",
+                icon: "👑",
+                guardianIcon: "🏆",
+                guardianLabel: "Harta Karun",
+                bgClass: "bg-level-5",
+                badgeColor: "bg-rose-100 text-rose-800",
+                description: "Tantangan terakhir melawan Raja Peluang! Selesaikan soal peluang gabungan & kontekstual tingkat lanjut.",
+                mapPos: { left: "87%", top: "23%" },
+                questions: [
+                    {
+                        category: "Serangan 1: Dua Dadu",
+                        text: "Raja Peluang melemparkan dua dadu bersisi enam secara bersamaan. Berapakah peluang munculnya mata dadu berjumlah 9?",
+                        options: [
+                            "1/12",
+                            "1/9",
+                            "1/6",
+                            "5/36"
+                        ],
+                        correctIndex: 1,
+                        hint: "Pasangan dadu berjumlah 9 adalah (3,6), (4,5), (5,4), dan (6,3). Total ruang sampel dua dadu = 36.",
+                        explanation: "Ada 4 titik sampel berjumlah 9 dari 36 kemungkinan. P = 4/36 = 1/9. Serangan telak mengenai Raja Peluang!"
+                    },
+                    {
+                        category: "Serangan 2: Tiga Koin",
+                        text: "Tiga buah koin dilempar bersama-sama sekali. Peluang munculnya tepat 2 sisi Angka dan 1 sisi Gambar adalah ...",
+                        options: [
+                            "1/8",
+                            "2/8",
+                            "3/8",
+                            "4/8"
+                        ],
+                        correctIndex: 2,
+                        hint: "n(S) untuk 3 koin adalah 2 × 2 × 2 = 8. Susunan 2 Angka 1 Gambar yaitu AAG, AGA, GAA.",
+                        explanation: "Terdapat 3 susunan (AAG, AGA, GAA) dari 8 ruang sampel. Jadi P = 3/8."
+                    },
+                    {
+                        category: "Serangan 3: Pengambilan Acak",
+                        text: "Di dalam peti harta karun terdapat 5 koin emas, 7 koin perak, dan 8 koin perunggu. Jika diambil satu koin secara acak, peluang terambil BUKAN koin perunggu adalah ...",
+                        options: [
+                            "2/5",
+                            "3/5",
+                            "7/20",
+                            "1/4"
+                        ],
+                        correctIndex: 1,
+                        hint: "Bukan koin perunggu berarti koin emas atau perak (5 + 7 = 12 koin) dari total 20 koin.",
+                        explanation: "Total koin = 5 + 7 + 8 = 20. Bukan perunggu = 5 + 7 = 12. P = 12/20 = 3/5."
+                    },
+                    {
+                        category: "Serangan 4: Undian Kelas",
+                        text: "Dalam suatu undian berhadiah di sekolah tersedia 250 kupon. Jika peluang seorang siswa memenangkan hadiah utama adalah 0,04, maka banyak kupon berhadiah utama adalah ...",
+                        options: [
+                            "4 kupon",
+                            "8 kupon",
+                            "10 kupon",
+                            "25 kupon"
+                        ],
+                        correctIndex: 2,
+                        hint: "Gunakan rumus n(A) = P(A) × n(S), yaitu 0,04 × 250.",
+                        explanation: "Banyak kupon hadiah utama = 0,04 × 250 = (4/100) × 250 = 10 kupon."
+                    },
+                    {
+                        category: "Serangan Pamungkas: Dua Dadu",
+                        text: "Serangan terakhir! Dua dadu dilempar bersamaan sekali. Peluang munculnya mata dadu kembar (sama) ATAU berjumlah 10 adalah ...",
+                        options: [
+                            "7/36",
+                            "8/36",
+                            "9/36",
+                            "10/36"
+                        ],
+                        correctIndex: 1,
+                        hint: "Hati-hati! Titik sampel (5,5) termasuk dadu kembar sekaligus berjumlah 10, jangan dihitung dua kali!",
+                        explanation: "Kembar = {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)} (6 buah). Jumlah 10 = {(4,6),(5,5),(6,4)} (3 buah). Irisannya {(5,5)} ada 1. Jadi n(A) = 6 + 3 - 1 = 8. P = 8/36!"
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           3. STATE PERMAINAN (MANAJEMEN STATUS REAL-TIME)
+           ========================================================================= */
+        const GameState = {
+            score: 0,
+            lives: 3,
+            maxLives: 3,
+            unlockedLevel: 1,      // Level tertinggi yang sudah terbuka (1..5)
+            completedLevels: [],   // Array ID level yang sudah ditamatkan
+            selectedLevelId: 1,    // Level yang sedang disorot di Peta
+            currentLevel: null,    // Objek data level aktif
+            questionIndex: 0,      // Indeks soal 0..4
+            answered: false,       // Apakah soal aktif sudah dijawab
+            bossHp: 500,           // HP Bos Level 5
+            // Data Simulasi Level 4
+            sim: {
+                coinA: 0,
+                coinG: 0,
+                diceSix: 0,
+                diceTotal: 0
+            }
+        };
+
+        /* =========================================================================
+           4. FUNGSI NAVIGASI LAYAR & PEMBARUAN UI (HUD, PETA, LATAR)
+           ========================================================================= */
+        function switchScreen(screenId, bgClass = 'bg-title') {
+            const screens = ['screen-title', 'screen-map', 'screen-play', 'screen-level-clear', 'screen-gameover', 'screen-victory'];
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                document.getElementById(id).classList.remove('flex');
+            });
+
+            const target = document.getElementById(screenId);
+            target.classList.remove('hidden');
+            target.classList.add('flex');
+
+            // Tampilkan HUD hanya saat di Peta atau Gameplay
+            const hud = document.getElementById('game-hud');
+            if (screenId === 'screen-map' || screenId === 'screen-play') {
+                hud.classList.remove('hidden');
+            } else {
+                hud.classList.add('hidden');
+            }
+
+            // Ubah tema latar belakang
+            document.body.className = `${bgClass} flex flex-col min-h-screen relative overflow-x-hidden transition-colors duration-500`;
+            renderSceneDecorations(bgClass);
+            updateHUD();
+        }
+
+        function renderSceneDecorations(bgClass) {
+            const container = document.getElementById('scene-decorations');
+            if (bgClass === 'bg-level-1') {
+                container.innerHTML = `
+                    <svg class="absolute bottom-0 w-full h-36 opacity-40" viewBox="0 0 1200 160" preserveAspectRatio="none">
+                        <path d="M0,160 L0,90 Q150,30 300,95 T600,85 T900,95 T1200,75 L1200,160 Z" fill="#064e3b"/>
+                    </svg>`;
+            } else if (bgClass === 'bg-level-2') {
+                container.innerHTML = `
+                    <div class="absolute top-24 left-8 text-4xl opacity-35 float-anim">💎</div>
+                    <div class="absolute bottom-16 right-10 text-5xl opacity-35 float-anim">🔮</div>`;
+            } else if (bgClass === 'bg-level-3') {
+                container.innerHTML = `
+                    <svg class="absolute bottom-0 w-full h-32 opacity-35" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,60 Q150,20 300,60 T600,60 T900,60 T1200,60 L1200,120 L0,120 Z" fill="#e0f2fe"/>
+                    </svg>`;
+            } else if (bgClass === 'bg-level-5') {
+                container.innerHTML = `
+                    <div class="absolute bottom-6 left-6 text-4xl opacity-40 float-anim">🔥</div>
+                    <div class="absolute bottom-6 right-6 text-4xl opacity-40 float-anim">🔥</div>`;
+            } else {
+                container.innerHTML = '';
+            }
+        }
+
+        function updateHUD() {
+            // Update Nyawa
+            let heartsStr = '';
+            for (let i = 0; i < GameState.maxLives; i++) {
+                heartsStr += i < GameState.lives ? '❤️' : '🖤';
+            }
+            document.getElementById('hud-hearts').textContent = heartsStr;
+
+            // Update Skor
+            document.getElementById('hud-score').textContent = GameState.score;
+
+            // Update Kunci (5 Kunci)
+            const keysContainer = document.getElementById('hud-keys');
+            let keysHtml = '';
+            for (let lvl = 1; lvl <= 5; lvl++) {
+                if (GameState.completedLevels.includes(lvl)) {
+                    keysHtml += `<span class="drop-shadow transform scale-110 transition-transform" title="Kunci Level ${lvl} Terkumpul">🗝️</span>`;
+                } else {
+                    keysHtml += `<span class="opacity-30 grayscale" title="Kunci Level ${lvl} Terkunci">🗝️</span>`;
+                }
+            }
+            keysContainer.innerHTML = keysHtml;
+        }
+
+        function toggleHowToPlay(show) {
+            SoundEngine.click();
+            const modal = document.getElementById('modal-howto');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function startGame() {
+            SoundEngine.init();
+            SoundEngine.click();
+            SoundEngine.startBGM();
+            goToMap();
+        }
+
+        /* =========================================================================
+           5. LOGIKA PETA DUNIA FANTASI (LEVEL SELECT)
+           ========================================================================= */
+        function goToMap() {
+            SoundEngine.click();
+            switchScreen('screen-map', 'bg-map');
+            renderMapNodes();
+            // Sorot level tertinggi yang terbuka atau level terakhir dipilih
+            selectLevel(GameState.selectedLevelId, false);
+        }
+
+        function renderMapNodes() {
+            LEVELS_DATA.forEach(lvl => {
+                const btn = document.getElementById(`node-${lvl.id}`);
+                const badge = btn.querySelector('.node-badge');
+                const isCompleted = GameState.completedLevels.includes(lvl.id);
+                const isUnlocked = lvl.id <= GameState.unlockedLevel;
+
+                badge.classList.remove('pulse-node', 'grayscale', 'opacity-65');
+
+                if (isCompleted) {
+                    // Tampilkan tanda centang / selesai
+                    badge.innerHTML = `<span class="text-2xl sm:text-3xl">✅</span><span class="text-[10px] sm:text-xs font-extrabold">SELESAI</span>`;
+                } else if (isUnlocked) {
+                    badge.innerHTML = `<span class="text-2xl sm:text-3xl">${lvl.icon}</span><span class="text-[10px] sm:text-xs font-extrabold">${lvl.id === 5 ? 'BOS' : 'LVL ' + lvl.id}</span>`;
+                    badge.classList.add('pulse-node');
+                } else {
+                    badge.innerHTML = `<span class="text-2xl sm:text-3xl">🔒</span><span class="text-[10px] sm:text-xs font-extrabold">TERKUNCI</span>`;
+                    badge.classList.add('grayscale', 'opacity-65');
+                }
+            });
+        }
+
+        function selectLevel(levelId, playSound = true) {
+            if (playSound) SoundEngine.click();
+            const lvl = LEVELS_DATA.find(l => l.id === levelId);
+            if (!lvl) return;
+
+            GameState.selectedLevelId = levelId;
+
+            // Gerakkan token karakter petualang di peta menuju posisi level
+            const token = document.getElementById('map-hero-token');
+            token.style.left = lvl.mapPos.left;
+            token.style.top = lvl.mapPos.top;
+
+            // Update panel pratinjau di bawah peta
+            const isCompleted = GameState.completedLevels.includes(levelId);
+            const isUnlocked = levelId <= GameState.unlockedLevel;
+
+            document.getElementById('preview-level-icon').textContent = lvl.icon;
+            document.getElementById('preview-level-badge').textContent = `Level ${lvl.id}`;
+            document.getElementById('preview-level-badge').className = `text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full ${lvl.badgeColor}`;
+            document.getElementById('preview-level-title').textContent = lvl.name;
+            document.getElementById('preview-level-desc').textContent = lvl.description;
+
+            const statusEl = document.getElementById('preview-level-status');
+            const enterBtn = document.getElementById('btn-enter-level');
+
+            if (isCompleted) {
+                statusEl.textContent = "✅ Kunci Sudah Didapat (Bisa Diulang)";
+                statusEl.className = "text-xs font-extrabold text-emerald-600";
+                enterBtn.disabled = false;
+                enterBtn.innerHTML = `<span>🔄</span> Mainkan Ulang`;
+            } else if (isUnlocked) {
+                statusEl.textContent = "✨ Terbuka & Siap Dijelajahi";
+                statusEl.className = "text-xs font-extrabold text-amber-600";
+                enterBtn.disabled = false;
+                enterBtn.innerHTML = `<span>⚔️</span> Masuk Wilayah`;
+            } else {
+                statusEl.textContent = `🔒 Selesaikan Level ${levelId - 1} Terlebih Dahulu`;
+                statusEl.className = "text-xs font-extrabold text-rose-600";
+                enterBtn.disabled = true;
+                enterBtn.innerHTML = `<span>🔒</span> Masih Terkunci`;
+            }
+        }
+
+        function enterSelectedLevel() {
+            const lvlId = GameState.selectedLevelId;
+            if (lvlId > GameState.unlockedLevel) return;
+            startLevel(lvlId);
+        }
+
+        /* =========================================================================
+           6. LOGIKA GAMEPLAY PER LEVEL & INTERAKSI SOAL
+           ========================================================================= */
+        function startLevel(levelId) {
+            SoundEngine.click();
+            const lvl = LEVELS_DATA.find(l => l.id === levelId);
+            GameState.currentLevel = lvl;
+            GameState.questionIndex = 0;
+            GameState.answered = false;
+
+            // Jika nyawa sempat 0, pulihkan menjadi 3
+            if (GameState.lives <= 0) {
+                GameState.lives = GameState.maxLives;
+            }
+
+            // Setup header level
+            document.getElementById('play-level-icon').textContent = lvl.icon;
+            document.getElementById('play-level-name').textContent = `Level ${lvl.id}: ${lvl.name}`;
+            document.getElementById('play-level-topic').textContent = `Target: Mendapatkan ${lvl.guardianLabel}`;
+
+            // Tampilkan Boss Bar jika Level 5, atau Guardian jika Level 1-4
+            if (lvl.id === 5) {
+                GameState.bossHp = 500;
+                document.getElementById('boss-stage-box').classList.remove('hidden');
+                document.getElementById('guardian-stage-box').classList.add('hidden');
+                updateBossUI();
+            } else {
+                document.getElementById('boss-stage-box').classList.add('hidden');
+                document.getElementById('guardian-stage-box').classList.remove('hidden');
+                document.getElementById('guardian-icon').textContent = lvl.guardianIcon;
+                document.getElementById('guardian-label').textContent = lvl.guardianLabel;
+            }
+
+            // Tampilkan Simulator Peluang Empirik khusus Level 4
+            if (lvl.id === 4) {
+                document.getElementById('empiric-simulator').classList.remove('hidden');
+                resetSimulation();
+            } else {
+                document.getElementById('empiric-simulator').classList.add('hidden');
+            }
+
+            switchScreen('screen-play', lvl.bgClass);
+            renderQuestion();
+        }
+
+        function updateBossUI() {
+            const pct = Math.max(0, (GameState.bossHp / 500) * 100);
+            document.getElementById('boss-hp-bar').style.width = `${pct}%`;
+            document.getElementById('boss-hp-text').textContent = `HP: ${GameState.bossHp} / 500`;
+        }
+
+        function renderQuestion() {
+            const lvl = GameState.currentLevel;
+            const qIdx = GameState.questionIndex;
+            const q = lvl.questions[qIdx];
+            GameState.answered = false;
+
+            // Update progres nomor & titik soal
+            document.getElementById('play-q-num').textContent = qIdx + 1;
+            const dotsContainer = document.getElementById('play-q-dots');
+            let dotsHtml = '';
+            for (let i = 0; i < lvl.questions.length; i++) {
+                if (i < qIdx) {
+                    dotsHtml += `<span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>`;
+                } else if (i === qIdx) {
+                    dotsHtml += `<span class="w-3.5 h-3.5 rounded-full bg-amber-400 ring-2 ring-amber-600"></span>`;
+                } else {
+                    dotsHtml += `<span class="w-3.5 h-3.5 rounded-full bg-slate-200"></span>`;
+                }
+            }
+            dotsContainer.innerHTML = dotsHtml;
+
+            // Reset ucapan karakter
+            document.getElementById('hero-speech').textContent = lvl.id === 5
+                ? `"Hati-hati! Raja Peluang mengeluarkan tantangan ke-${qIdx + 1}!"`
+                : `"Baca soal dengan teliti, kita pasti bisa!"`;
+
+            // Isi kategori, hint, dan teks soal
+            document.getElementById('q-category-tag').textContent = q.category;
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('btn-hint').disabled = false;
+            document.getElementById('question-text').textContent = `${qIdx + 1}. ${q.text}`;
+
+            // Render tombol pilihan A, B, C, D
+            const letters = ['A', 'B', 'C', 'D'];
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = q.options.map((opt, idx) => `
+                <button id="opt-btn-${idx}" onclick="submitAnswer(${idx})" class="option-btn p-3.5 sm:p-4 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-slate-200 text-slate-800 font-display font-bold flex items-center justify-center shrink-0 text-base">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base">${opt}</span>
+                </button>
+            `).join('');
+
+            // Sembunyikan kotak feedback
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.classList.add('hidden');
+        }
+
+        function showHint() {
+            SoundEngine.click();
+            document.getElementById('hint-box').classList.remove('hidden');
+            document.getElementById('btn-hint').disabled = true;
+            document.getElementById('hero-speech').textContent = `"Aha! Burung hantu bijak memberi kita petunjuk!"`;
+        }
+
+        function submitAnswer(selectedIdx) {
+            if (GameState.answered) return;
+            GameState.answered = true;
+
+            const lvl = GameState.currentLevel;
+            const q = lvl.questions[GameState.questionIndex];
+            const isCorrect = selectedIdx === q.correctIndex;
+
+            // Nonaktifkan semua tombol opsi & tandai warna benar/salah
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                if (idx === q.correctIndex) {
+                    btn.classList.add('correct');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            const fbBox = document.getElementById('feedback-box');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbExp = document.getElementById('feedback-explanation');
+            const nextBtn = document.getElementById('btn-next-question');
+            const heroAvatar = document.getElementById('play-hero-avatar');
+            const qCard = document.getElementById('question-card');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+            if (isCorrect) {
+                SoundEngine.correct();
+                GameState.score += 100;
+                updateHUD();
+                spawnConfetti(28);
+
+                // Animasi karakter melompat
+                heroAvatar.classList.remove('hero-jump');
+                void heroAvatar.offsetWidth;
+                heroAvatar.classList.add('hero-jump');
+
+                // Jika Level 5, serang Bos Raja Peluang!
+                if (lvl.id === 5) {
+                    GameState.bossHp = Math.max(0, GameState.bossHp - 100);
+                    updateBossUI();
+                    const bossAvatar = document.getElementById('boss-avatar');
+                    bossAvatar.classList.remove('boss-hit-anim');
+                    void bossAvatar.offsetWidth;
+                    bossAvatar.classList.add('boss-hit-anim');
+                    document.getElementById('hero-speech').textContent = `"Serangan berhasil! HP Raja Peluang berkurang 100!"`;
+                } else {
+                    document.getElementById('hero-speech').textContent = `"Luar biasa! +100 Poin untuk kita!"`;
+                }
+
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+                fbIcon.textContent = '🎉';
+                fbTitle.textContent = 'Tepat Sekali! (+100 Poin)';
+                fbExp.textContent = q.explanation;
+                nextBtn.className = 'btn-3d btn-emerald px-6 py-3 text-sm sm:text-base font-bold';
+                nextBtn.innerHTML = GameState.questionIndex === lvl.questions.length - 1
+                    ? `<span>🗝️</span> Klaim Kunci Level`
+                    : `<span>➡️</span> Soal Berikutnya`;
+            } else {
+                SoundEngine.wrong();
+                GameState.lives = Math.max(0, GameState.lives - 1);
+                updateHUD();
+
+                // Animasi kartu bergetar
+                qCard.classList.remove('shake-anim');
+                void qCard.offsetWidth;
+                qCard.classList.add('shake-anim');
+
+                document.getElementById('hero-speech').textContent = `"Aduh! Hati-hati, nyawa berkurang 1!"`;
+
+                fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+                fbIcon.textContent = '💡';
+                fbTitle.textContent = 'Kurang Tepat! (-1 Nyawa)';
+                fbExp.textContent = q.explanation;
+
+                if (GameState.lives <= 0) {
+                    nextBtn.className = 'btn-3d btn-rose px-6 py-3 text-sm sm:text-base font-bold';
+                    nextBtn.innerHTML = `<span>💔</span> Lihat Hasil`;
+                } else {
+                    nextBtn.className = 'btn-3d btn-amber px-6 py-3 text-sm sm:text-base font-bold';
+                    nextBtn.innerHTML = `<span>➡️</span> Lanjutkan`;
+                }
+            }
+        }
+
+        function nextQuestion() {
+            SoundEngine.click();
+
+            // Cek jika nyawa habis -> Game Over
+            if (GameState.lives <= 0) {
+                document.getElementById('gameover-score').textContent = GameState.score;
+                switchScreen('screen-gameover', 'bg-level-5');
+                return;
+            }
+
+            const lvl = GameState.currentLevel;
+            if (GameState.questionIndex + 1 < lvl.questions.length) {
+                GameState.questionIndex++;
+                renderQuestion();
+            } else {
+                completeLevel(lvl);
+            }
+        }
+
+        function completeLevel(lvl) {
+            SoundEngine.levelClear();
+            spawnConfetti(65);
+
+            // Simpan progres kunci & buka level berikutnya
+            if (!GameState.completedLevels.includes(lvl.id)) {
+                GameState.completedLevels.push(lvl.id);
+            }
+            if (lvl.id < 5 && GameState.unlockedLevel <= lvl.id) {
+                GameState.unlockedLevel = lvl.id + 1;
+                GameState.selectedLevelId = lvl.id + 1;
+            }
+
+            // Jika seluruh 5 level selesai -> Layar Tamat Master Peluang!
+            if (GameState.completedLevels.length === 5 && lvl.id === 5) {
+                document.getElementById('victory-score').textContent = GameState.score;
+                const rankEl = document.getElementById('victory-rank');
+                if (GameState.score >= 2300) rankEl.textContent = "Grandmaster";
+                else if (GameState.score >= 1800) rankEl.textContent = "Master Utama";
+                else rankEl.textContent = "Ahli Peluang";
+
+                switchScreen('screen-victory', 'bg-level-4');
+                return;
+            }
+
+            // Tampilkan Layar Kemenangan Level
+            document.getElementById('clear-title').textContent = `${lvl.guardianLabel} Diperoleh!`;
+            document.getElementById('clear-message').textContent = `Kamu berhasil menaklukkan ${lvl.name}! Gerbang menuju wilayah selanjutnya telah terbuka.`;
+            document.getElementById('clear-score').textContent = GameState.score;
+            document.getElementById('clear-keys').textContent = `${GameState.completedLevels.length} / 5`;
+
+            switchScreen('screen-level-clear', lvl.bgClass);
+        }
+
+        function retryCurrentLevel() {
+            GameState.lives = GameState.maxLives;
+            startLevel(GameState.currentLevel.id);
+        }
+
+        function restartWholeGame() {
+            SoundEngine.click();
+            GameState.score = 0;
+            GameState.lives = 3;
+            GameState.unlockedLevel = 1;
+            GameState.completedLevels = [];
+            GameState.selectedLevelId = 1;
+            goToMap();
+        }
+
+        /* =========================================================================
+           7. MINI SIMULASI INTERAKTIF KHUSUS LEVEL 4 (PELUANG EMPIRIK)
+           ========================================================================= */
+        function resetSimulation() {
+            GameState.sim = { coinA: 0, coinG: 0, diceSix: 0, diceTotal: 0 };
+            updateSimUI();
+        }
+
+        function simulateCoin(times) {
+            SoundEngine.click();
+            for (let i = 0; i < times; i++) {
+                if (Math.random() < 0.5) GameState.sim.coinA++;
+                else GameState.sim.coinG++;
+            }
+            updateSimUI();
+        }
+
+        function simulateDice(times) {
+            SoundEngine.click();
+            let lastRoll = 1;
+            for (let i = 0; i < times; i++) {
+                lastRoll = Math.floor(Math.random() * 6) + 1;
+                GameState.sim.diceTotal++;
+                if (lastRoll === 6) GameState.sim.diceSix++;
+            }
+            document.getElementById('sim-dice-last').textContent = lastRoll;
+            updateSimUI();
+        }
+
+        function updateSimUI() {
+            const { coinA, coinG, diceSix, diceTotal } = GameState.sim;
+            const coinTot = coinA + coinG;
+
+            document.getElementById('sim-coin-a').textContent = coinA;
+            document.getElementById('sim-coin-g').textContent = coinG;
+            document.getElementById('sim-coin-tot').textContent = coinTot;
+            document.getElementById('sim-coin-emp').textContent = coinTot > 0
+                ? `${coinA}/${coinTot} (${(coinA / coinTot).toFixed(2)})`
+                : '-';
+
+            document.getElementById('sim-dice-six').textContent = diceSix;
+            document.getElementById('sim-dice-tot').textContent = diceTotal;
+            document.getElementById('sim-dice-emp').textContent = diceTotal > 0
+                ? `${diceSix}/${diceTotal} (${(diceSix / diceTotal).toFixed(2)})`
+                : '-';
+        }
+
+        /* =========================================================================
+           8. EFEK PARTIKEL KONFETI KEMENANGAN
+           ========================================================================= */
+        function spawnConfetti(count = 30) {
+            const colors = ['#fbbf24', '#34d399', '#38bdf8', '#f43f5e', '#a855f7', '#fb923c'];
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.top = `-15px`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+                piece.style.animationDelay = `${Math.random() * 0.25}s`;
+                document.body.appendChild(piece);
+
+                setTimeout(() => {
+                    piece.remove();
+                }, 3500);
+            }
+        }
+    </script>
+</body>
+</html>
